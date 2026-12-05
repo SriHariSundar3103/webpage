@@ -257,11 +257,34 @@ button.cd{cursor:pointer;padding:14px 12px 0}
 .bub{position:absolute;left:62%;bottom:78%;white-space:nowrap;background:rgba(255,250,245,.96);color:#6b2a45;padding:6px 12px;border-radius:14px 14px 14px 4px;font:600 .78rem var(--sn);border:1px solid rgba(217,179,108,.9);box-shadow:0 6px 16px rgba(90,30,60,.25);opacity:0;transform:translateY(6px) scale(.9);transition:opacity .4s,transform .4s;pointer-events:none}
 .bub.on{opacity:1;transform:none}
 
+/* page 7 */
+.p6{color:var(--cream);background:radial-gradient(circle at 50% 30%,#b04a80,transparent 60%),radial-gradient(circle at 15% 10%,rgba(255,200,140,.25),transparent 40%),linear-gradient(#3d1030,#7d2d5c 70%,#b94c80)}
+.p6 .in{margin:6vh auto auto}
+.p6 .sub{font-size:clamp(2.4rem,11vw,4rem);background:linear-gradient(120deg,#fff6ee,#f3d27a 50%,#ffc2d9);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px rgba(255,190,140,.55))}
+.pw.walk{transition:left 2.4s cubic-bezier(.4,0,.2,1) .8s,bottom 2s ease .8s,width 1.2s ease .8s}
+.pw.pg6{left:calc(50% - clamp(62px,18vw,80px));bottom:calc(env(safe-area-inset-bottom,0px) + 12vh);width:clamp(124px,36vw,160px)}
+.pw.pg6 .ht{display:inline}
+.pw.pg6 svg{animation:pwalk .5s .8s ease-in-out 5,phop 7s 5s ease-in-out infinite}
+@keyframes pwalk{50%{transform:translateY(-9px)}}
+.bd{font:700 clamp(1.15rem,4.8vw,1.5rem) var(--sf);color:#ffe3ee;margin-top:-8px;letter-spacing:.03em}
+.pw.pg6 .bub{left:50%;bottom:104%;width:min(80vw,270px);white-space:normal;text-align:center;font-size:1rem;line-height:1.35;padding:10px 14px;border-radius:18px;transform:translateX(-50%) translateY(6px) scale(.9)}
+.pw.pg6 .bub.on{transform:translateX(-50%)}
+.cur{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.cur.shut{pointer-events:auto}
+.cp{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 6px,transparent 6px 22px),linear-gradient(#b8316a,#7d1f4b);box-shadow:0 0 40px rgba(0,0,0,.5);transition:transform 2s cubic-bezier(.6,0,.2,1)}
+.cp.l{left:0;transform:translateX(-101%);border-right:3px solid #d9b36c}
+.cp.r{right:0;transform:translateX(101%);border-left:3px solid #d9b36c}
+.cur.shut .cp{transform:none}
+.cur.opn .cp{transition-duration:1s}
+.ce{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;transition:opacity 1.2s;pointer-events:none;padding:20px;text-align:center}
+.cur.end .ce{opacity:1;pointer-events:auto}
+.ce p{margin:0;font:400 clamp(2.8rem,13vw,4.8rem) var(--sc);color:#f3d27a;text-shadow:0 0 22px rgba(243,210,122,.7)}
+
 @media (max-height:600px){.p3 .zone{padding-top:40px}}
 </style>
 </head>
 <body>
-<div id="cnt" aria-live="polite">1 of 6</div>
+<div id="cnt" aria-live="polite">1 of 7</div>
 <main id="app"></main>
 <script>
 const $=(s,r=document)=>r.querySelector(s),app=$('#app'),cnt=$('#cnt');
@@ -315,18 +338,23 @@ cs.forEach(c=>c.onclick=()=>out(c));
 mic.onclick=async()=>{mic.disabled=true;try{const s=await navigator.mediaDevices.getUserMedia({audio:true});const ac=new(window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=256;ac.createMediaStreamSource(s).connect(an);const d=new Uint8Array(an.fftSize);let raf,hot=0;
 const loop=()=>{an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));hot=m>70?hot+1:0;if(hot>3){cs.forEach((c,k)=>setTimeout(()=>out(c),k*180));hot=-999}raf=requestAnimationFrame(loop)};loop();
 cleans.push(()=>{cancelAnimationFrame(raf);s.getTracks().forEach(t=>t.stop());ac.close()});mic.textContent='Listening... blow gently 🌬️'}catch(e){mic.textContent='Microphone not available. Just tap the candles.'}}}},
-{h:`<canvas aria-hidden="true"></canvas><div class="in"><div class="td" aria-hidden="true"><span>🧸</span><span>🧸</span></div><h1 class="sub r" style="--d:.5s">Happy Birthday, Suganthi! 🎂✨</h1><div class="fm2"><p class="r" style="--d:1.8s">On your special day, I hope life gives you every reason to smile.</p><p class="r" style="--d:2.3s">May your dreams grow brighter, your heart feel lighter, and your days become filled with moments worth remembering.</p><p class="r" style="--d:2.8s">You deserve happiness that feels genuine, kindness that never fades, and beautiful surprises when you least expect them.</p><p class="r" style="--d:3.3s">May this birthday be the beginning of a wonderful year filled with peace, laughter, success, and everything your heart quietly wishes for.</p><p class="l r" style="--d:3.9s">Happy Birthday, Suganthi. May your smile always have a beautiful reason to stay.</p></div><div class="bh r" style="--d:4.5s" aria-hidden="true">💖</div><button class="btn rp">Replay Birthday Surprise</button></div>`,
+{h:`<canvas aria-hidden="true"></canvas><div class="in"><div class="td" aria-hidden="true"><span>🧸</span><span>🧸</span></div><h1 class="sub r" style="--d:.5s">Happy Birthday, Suganthi! 🎂✨</h1><div class="fm2"><p class="r" style="--d:1.8s">On your special day, I hope life gives you every reason to smile.</p><p class="r" style="--d:2.3s">May your dreams grow brighter, your heart feel lighter, and your days become filled with moments worth remembering.</p><p class="r" style="--d:2.8s">You deserve happiness that feels genuine, kindness that never fades, and beautiful surprises when you least expect them.</p><p class="r" style="--d:3.3s">May this birthday be the beginning of a wonderful year filled with peace, laughter, success, and everything your heart quietly wishes for.</p><p class="l r" style="--d:3.9s">Happy Birthday, Suganthi. May your smile always have a beautiful reason to stay.</p></div><div class="bh r" style="--d:4.5s" aria-hidden="true">💖</div><button class="btn next" hidden>Continue</button></div>`,
 i(p){const cols=['#fbb6cf','#ffd9e6','#e8719a','#d9b36c','#fff6ee'],bc=['#f4a3c0','#e8719a','#f9d7a0','#ffc2d6'];
 const d=document.createElement('div');d.className='fls';for(let k=0;k<7;k++){const b=document.createElement('span');b.className='bl';b.style.cssText=`left:${5+k*14}%;background:${bc[k%4]};animation-duration:${13+k*2}s;animation-delay:-${k*2}s;opacity:.8`;d.appendChild(b)}p.prepend(d);fl(p,['💗','✦','✨'],8);
-$('.rp',p).onclick=()=>go(0);
+T(()=>show(p),5200);
 const cv=$('canvas',p),c=cv.getContext('2d');let W,H,raf,run=0;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
 const ps=Array.from({length:RM?0:innerWidth<500?45:80},(_,k)=>({x:Math.random()*W,y:-Math.random()*H,s:4+Math.random()*5,v:.6+Math.random()*1.2,r:Math.random()*6,w:Math.random()*2-1,c:cols[k%5]}));
 const loop=()=>{c.clearRect(0,0,W,H);ps.forEach(q=>{q.y+=q.v;q.x+=Math.sin(q.y/40)*.6+q.w*.2;q.r+=.03;if(q.y>H+10){q.y=-10;q.x=Math.random()*W}c.save();c.translate(q.x,q.y);c.rotate(q.r);c.fillStyle=q.c;c.fillRect(-q.s/2,-q.s/3,q.s,q.s*.6);c.restore()});raf=requestAnimationFrame(loop)};
 cleans.push(()=>{cancelAnimationFrame(raf);removeEventListener('resize',rs)});T(()=>loop(),1200);
-T(()=>{const h=$('.sub',p),[x,y]=mid(h);burst(x,y,['✦','✧','✨'],12,150)},1000)}}
+T(()=>{const h=$('.sub',p),[x,y]=mid(h);burst(x,y,['✦','✧','✨'],12,150)},1000)}},
+{h:`<div class="in"><h1 class="sub r" style="--d:.5s">Thank You, Suganthi 💗</h1></div>`,
+i(p){fl(p,['💗','✦','✨','🌸'],14);
+const cu=document.createElement('div');cu.className='cur';cu.innerHTML='<div class="cp l"></div><div class="cp r"></div><div class="ce"><p>The End</p><span class="bd">Your beautiful day starts now ✨</span><button class="btn">Replay Birthday Surprise</button></div>';document.body.appendChild(cu);cleans.push(()=>cu.remove());
+T(()=>{bgm.volume=.25;cu.classList.add('shut')},9300);T(()=>cu.classList.add('end'),11300);
+$('.btn',cu).onclick=()=>{cu.classList.remove('shut','end');cu.classList.add('opn');bgm.volume=.5;setTimeout(()=>go(0),600)}}}
 ];
-function go(n){if(busy||n>5)return;busy=true;clean();const old=$('.page:not(.leave)',app);if(old){old.classList.add('leave');setTimeout(()=>old.remove(),720)}
-const p=document.createElement('section');p.className='page enter p'+n;p.innerHTML=P[n].h;p.insertAdjacentHTML('afterbegin','<div class="bk" aria-hidden="true">'+'<b></b>'.repeat(9)+'</div>');app.appendChild(p);cnt.textContent=(n+1)+' of 6';cur=n;P[n].i(p);pupGo(n);
+function go(n){if(busy||n>6)return;busy=true;clean();const old=$('.page:not(.leave)',app);if(old){old.classList.add('leave');setTimeout(()=>old.remove(),720)}
+const p=document.createElement('section');p.className='page enter p'+n;p.innerHTML=P[n].h;p.insertAdjacentHTML('afterbegin','<div class="bk" aria-hidden="true">'+'<b></b>'.repeat(9)+'</div>');app.appendChild(p);cnt.textContent=(n+1)+' of 7';cur=n;P[n].i(p);pupGo(n);
 setTimeout(()=>{busy=false;p.classList.remove('enter')},780)}
 const BGM="bgm.mp3";
 const bgm=new Audio(BGM);bgm.loop=true;bgm.volume=0;let muted=false,begun=false;
@@ -338,9 +366,9 @@ mb.onclick=e=>{e.stopPropagation();muted=!muted;mb.textContent=muted?'🔇':'�
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(begun&&!muted)bgm.play().catch(()=>{})});
 startMusic();
 const pup=document.createElement('button');pup.className='pw';pup.setAttribute('aria-label','Say hi to the puppy');pup.innerHTML=`<svg viewBox="0 0 100 104" aria-hidden="true"><defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde8bf"/><stop offset="1" stop-color="#f2c383"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3aa66"/><stop offset="1" stop-color="#c98a4a"/></linearGradient></defs><ellipse cx="50" cy="100" rx="30" ry="4" fill="rgba(0,0,0,.2)"/><g class="tl"><path d="M70 84Q95 80 90 56" fill="none" stroke="#f2c383" stroke-width="9" stroke-linecap="round"/><circle cx="90" cy="56" r="4.6" fill="#fff4de"/></g><g class="pb"><ellipse cx="50" cy="80" rx="26" ry="20" fill="url(#pf)"/><ellipse cx="50" cy="86" rx="14" ry="12" fill="#fff4de"/><ellipse cx="38" cy="96" rx="8" ry="6" fill="#fff4de" stroke="#f2c383" stroke-width="1.2"/><ellipse cx="62" cy="96" rx="8" ry="6" fill="#fff4de" stroke="#f2c383" stroke-width="1.2"/></g><g class="ph"><g class="e1"><ellipse cx="27" cy="40" rx="10" ry="19" transform="rotate(18 27 40)" fill="url(#pg)"/></g><g class="e2"><ellipse cx="73" cy="40" rx="10" ry="19" transform="rotate(-18 73 40)" fill="url(#pg)"/></g><circle cx="50" cy="48" r="27" fill="url(#pf)"/><path d="M50 24Q43 36 50 44Q57 36 50 24Z" fill="#fff4de"/><ellipse cx="50" cy="58" rx="14" ry="10.5" fill="#fff4de"/><ellipse class="tg" cx="50" cy="64" rx="3.2" ry="3.8" fill="#ff8fa8"/><ellipse cx="50" cy="52.5" rx="5" ry="3.6" fill="#3a2230"/><ellipse cx="48.6" cy="51.4" rx="1.6" ry="1" fill="#fff" opacity=".8"/><path d="M50 56v3.5M43.5 59q6.5 6 13 0" fill="none" stroke="#3a2230" stroke-width="1.6" stroke-linecap="round"/><circle cx="33" cy="57" r="5" fill="#ffb3c1" opacity=".65"/><circle cx="67" cy="57" r="5" fill="#ffb3c1" opacity=".65"/><path d="M35 38q4-3 8 0M57 38q4-3 8 0" stroke="#c98a4a" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="po"><circle cx="40" cy="46" r="4.6" fill="#2b1620"/><circle cx="60" cy="46" r="4.6" fill="#2b1620"/><circle cx="41.8" cy="44.2" r="1.7" fill="#fff"/><circle cx="61.8" cy="44.2" r="1.7" fill="#fff"/><circle cx="38.8" cy="47.8" r=".8" fill="#fff" opacity=".7"/></g><path class="pc" d="M35 46q5 5 10 0M55 46q5 5 10 0" fill="none" stroke="#2b1620" stroke-width="2" stroke-linecap="round"/><g class="ht" transform="rotate(-8 50 26)"><path d="M41 26L50 2L59 26Z" fill="#ff8fb4"/><path d="M44.5 17H55.5M42.5 22H57.5" stroke="#fff" stroke-width="2"/><circle cx="50" cy="3" r="3.6" fill="#f3d27a"/></g><g class="bw"><path d="M70 26l-9-5v10zM70 26l9-5v10z" fill="#ff8fb4"/><circle cx="70" cy="26" r="2.6" fill="#e8588a"/></g></g><path d="M34 72Q50 80 66 72" fill="none" stroke="#ff8fb4" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="78" r="3.6" fill="#f3d27a" stroke="#fff" stroke-width=".8"/><g class="pz"><text x="72" y="16" font-size="11" fill="#e8dcff">z</text><text x="82" y="6" font-size="14" fill="#e8dcff">Z</text></g></svg><span class="bub" aria-live="polite"></span>`;document.body.appendChild(pup);
-let bt;const say=(t,d=0)=>setTimeout(()=>{const b=$('.bub',pup);b.textContent=t;b.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>b.classList.remove('on'),3600)},d);
-const lines=['Psst... open it! 💌','Shhh... sweet dreams 💤','Happy Birthday! 🎀','Save me a slice! 🍰','Make a big wish! 🌟','Woof woof! Party time! 🎉'];
-const pupGo=n=>{pup.className='pw pg'+n;void pup.offsetWidth;pup.classList.add('pw-in');say(lines[n],1600)};
+let bt;const say=(t,d=0,dur=3600)=>setTimeout(()=>{const b=$('.bub',pup);b.textContent=t;b.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>b.classList.remove('on'),dur)},d);
+const lines=['Psst... open it! 💌','Shhh... sweet dreams 💤','Happy Birthday! 🎀','Save me a slice! 🍰','Make a big wish! 🌟','Woof woof! Party time! 🎉','Once again, wishing you a day as beautiful and special as your heart 💗'];
+const pupGo=n=>{pup.className='pw pg'+n+(n==6?' walk':'');void pup.offsetWidth;if(n<6)pup.classList.add('pw-in');say(lines[n],n==6?3400:1600,n==6?5400:3600)};
 const wakePup=()=>{pup.classList.add('awake');say('Woof! Good morning! ☀️',2600)};
 pup.onclick=()=>{pup.classList.add('bark');const[x,y]=mid(pup);burst(x,y-30,['💗','✨','🐾'],8,70);say('Woof! 💗');setTimeout(()=>pup.classList.remove('bark'),650)};
 go(0);
